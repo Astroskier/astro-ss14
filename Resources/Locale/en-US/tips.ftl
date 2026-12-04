@@ -156,3 +156,4 @@ tips-dataset-155 = Changelings have access to a variety of stings, affecting the
 tips-dataset-156 = When injected with Hivarol, Changelings will scream and shake!
 tips-dataset-157 = When devouring someone, Changelings spread living tissue over the floor, a chemical that can be used to make Hivarol.
 tips-dataset-158 = A thing from space! The primary trait of Changelings is their ability to shapeshift and look like exact copies of their victims. Be wary of your coworkers.
+tips-dataset-159 = Need to contact another department? Try using their intercom located in front of their department, faxing them, or calling them on the holopad.
