@@ -4,7 +4,7 @@ meta:
   engineVersion: 298.0.0
   forkId: ""
   forkVersion: ""
-  time: 12/10/2026 00:54:54
+  time: 12/12/2026 15:27:36
   entityCount: 26360
 maps:
 - 1
@@ -175,9 +175,11 @@ entities:
       bodyType: Dynamic
       bodyStatus: InAir
       angularDamping: 0.05
+    - type: Shuttle
+      dampingModifier: 0.25
+    - type: SpreaderGrid
     - type: OccluderTree
-    - type: RadiationGridResistance
-    - type: ImplicitRoof
+    - type: GridPathfinding
     - type: Fixtures
       fixtures: {}
     - type: GridSplitNode
@@ -246,7 +248,6 @@ entities:
       - 26357
       - 26358
       - 26359
-    - type: GasTileOverlay
     - type: MapGrid
       chunks:
         -1,-1:
@@ -625,6 +626,7 @@ entities:
           ind: -6,-4
           tiles: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAIACAAAAAACAAgAAAAAAQAIAAAAAAAACAAAAAACAA==
           version: 7
+    - type: ExplosionAirtightGrid
     - type: GridAtmosphere
       version: 2
       data:
@@ -3323,19 +3325,17 @@ entities:
           17,-18:
             0: 4403
         chunkSize: 4
+    - type: BecomesStation
+      id: Tram2
+    - type: RadiationGridResistance
     - type: TileHistory
       chunkHistory: {}
-    - type: Shuttle
-      dampingModifier: 0.25
+    - type: GasTileOverlay
+    - type: ImplicitRoof
+    - type: Broadphase
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
         path: /Audio/Effects/alert.ogg
-    - type: SpreaderGrid
-    - type: BecomesStation
-      id: Tram2
-    - type: ExplosionAirtightGrid
-    - type: Broadphase
-    - type: GridPathfinding
   - uid: 17588
     components:
     - type: MetaData
@@ -3350,17 +3350,22 @@ entities:
       bodyType: Dynamic
       bodyStatus: InAir
       angularDamping: 0.05
+    - type: PreventFTL
+    - type: Shuttle
+      invulnerable: True
+      dampingModifier: 0.25
+      baseMaxLinearVelocity: 7.8
+    - type: SpreaderGrid
     - type: OccluderTree
-    - type: RadiationGridResistance
-    - type: ImplicitRoof
+    - type: GridPathfinding
+    - type: IFF
+      flags: HideLabel
     - type: Fixtures
       fixtures: {}
     - type: GridSplitNode
-    - type: PreventFTL
     - type: ChunkContainer
       chunkEntities:
       - 26360
-    - type: GasTileOverlay
     - type: MapGrid
       chunks:
         -3,-2:
@@ -3371,6 +3376,7 @@ entities:
           ind: -4,-2
           tiles: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAArAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAKwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAACsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
           version: 7
+    - type: ExplosionAirtightGrid
     - type: GridAtmosphere
       version: 2
       data:
@@ -3403,23 +3409,17 @@ entities:
           -13,-7:
             1: 16384
         chunkSize: 4
-    - type: IFF
-      flags: HideLabel
+    - type: BecomesStation
+      id: Tram2
+    - type: RadiationGridResistance
     - type: TileHistory
       chunkHistory: {}
-    - type: Shuttle
-      invulnerable: True
-      dampingModifier: 0.25
-      baseMaxLinearVelocity: 7.8
+    - type: GasTileOverlay
+    - type: ImplicitRoof
+    - type: Broadphase
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
         path: /Audio/Effects/alert.ogg
-    - type: SpreaderGrid
-    - type: BecomesStation
-      id: Tram2
-    - type: ExplosionAirtightGrid
-    - type: Broadphase
-    - type: GridPathfinding
 - proto: AcousticGuitarInstrument
   entities:
   - uid: 10751
@@ -5046,8 +5046,6 @@ entities:
     - type: Transform
       parent: 15
       pos: 33.5,25.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         12935:
@@ -5059,13 +5057,13 @@ entities:
         20696:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 12935
     components:
     - type: Transform
       parent: 15
       pos: 33.5,22.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         12082:
@@ -5077,6 +5075,8 @@ entities:
         21176:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 18958
     components:
     - type: Transform
@@ -5267,8 +5267,6 @@ entities:
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -4.5,-17.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         890:
@@ -5277,27 +5275,27 @@ entities:
         872:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 879
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -7.5,-27.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         4007:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 880
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -4.5,-27.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         4007:
@@ -5306,14 +5304,14 @@ entities:
         879:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 924
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 22.5,-17.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         8514:
@@ -5322,14 +5320,14 @@ entities:
         925:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 925
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 19.5,-17.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         8514:
@@ -5338,14 +5336,14 @@ entities:
         924:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 926
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 22.5,-27.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         4690:
@@ -5354,40 +5352,40 @@ entities:
         927:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 927
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 19.5,-27.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         4690:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 963
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 45.5,-27.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         2526:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 986
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 45.5,-17.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         2606:
@@ -5396,14 +5394,14 @@ entities:
         1010:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 1010
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 48.5,-18.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         2606:
@@ -5412,14 +5410,14 @@ entities:
         986:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 1030
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 48.5,-26.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         2526:
@@ -5428,14 +5426,14 @@ entities:
         963:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 1826
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -30.5,-17.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         3174:
@@ -5444,14 +5442,14 @@ entities:
         1868:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 1827
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -30.5,-27.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         3881:
@@ -5460,14 +5458,14 @@ entities:
         1869:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 1868
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -33.5,-18.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         3174:
@@ -5476,45 +5474,47 @@ entities:
         1826:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 1869
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -33.5,-26.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         3881:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 23452
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 41.5,-54.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         25589:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 25589
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 44.5,-54.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         23452:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
 - proto: AirlockExternalCargoLocked
   entities:
   - uid: 1259
@@ -5522,25 +5522,25 @@ entities:
     - type: Transform
       parent: 15
       pos: 59.5,7.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         1174:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 1262
     components:
     - type: Transform
       parent: 15
       pos: 61.5,7.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         2964:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
 - proto: AirlockExternalGlass
   entities:
   - uid: 402
@@ -5553,21 +5553,19 @@ entities:
     - type: Transform
       parent: 15
       pos: 33.5,19.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         11695:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 872
     components:
     - type: Transform
       parent: 15
       rot: -1.5707963267948966 rad
       pos: -7.5,-17.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         2702:
@@ -5576,92 +5574,94 @@ entities:
         890:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 2665
     components:
     - type: Transform
       parent: 15
       pos: -6.5,20.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         10080:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 2702
     components:
     - type: Transform
       parent: 15
       rot: -1.5707963267948966 rad
       pos: -15.5,-18.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         24306:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 3127
     components:
     - type: Transform
       parent: 15
       pos: -88.5,-28.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         16431:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 9361
     components:
     - type: Transform
       parent: 15
       pos: -81.5,-28.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         6726:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 10080
     components:
     - type: Transform
       parent: 15
       pos: -6.5,18.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         2665:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 11418
     components:
     - type: Transform
       parent: 15
       pos: -86.5,-40.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         2392:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 12991
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -89.5,-38.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         13306:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 18682
     components:
     - type: Transform
@@ -5700,25 +5700,25 @@ entities:
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -24.5,-59.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         16552:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 16552
     components:
     - type: Transform
       parent: 15
       pos: -27.5,-60.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         16551:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
 - proto: AirlockExternalGlassCargoLocked
   entities:
   - uid: 893
@@ -5727,52 +5727,52 @@ entities:
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 77.5,-5.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         6399:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 6399
     components:
     - type: Transform
       parent: 15
       rot: -1.5707963267948966 rad
       pos: 80.5,-5.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         893:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 6432
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 77.5,-3.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         6433:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 6433
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 80.5,-3.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         6432:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
 - proto: AirlockExternalGlassEngineeringLocked
   entities:
   - uid: 4016
@@ -5781,46 +5781,44 @@ entities:
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -30.5,-49.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         10794:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 4393
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -58.5,-67.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         7297:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 7297
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -60.5,-67.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         4393:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 8169
     components:
     - type: Transform
       parent: 15
       pos: -51.5,-72.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         26018:
@@ -5829,14 +5827,14 @@ entities:
         10596:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 10596
     components:
     - type: Transform
       parent: 15
       rot: -1.5707963267948966 rad
       pos: -50.5,-77.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         8169:
@@ -5845,114 +5843,114 @@ entities:
         26018:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 10794
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -33.5,-49.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         4016:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 10939
     components:
     - type: Transform
       parent: 15
       pos: -81.5,2.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         22076:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 14552
     components:
     - type: Transform
       parent: 15
       rot: 3.141592653589793 rad
       pos: 60.5,-65.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         14555:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 14555
     components:
     - type: Transform
       parent: 15
       rot: 3.141592653589793 rad
       pos: 60.5,-67.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         14552:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 22076
     components:
     - type: Transform
       parent: 15
       pos: -81.5,4.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         10939:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 24306
     components:
     - type: Transform
       parent: 15
       pos: -10.5,-19.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         872:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 24566
     components:
     - type: Transform
       parent: 15
       rot: -1.5707963267948966 rad
       pos: -5.5,25.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         24574:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 24574
     components:
     - type: Transform
       parent: 15
       pos: -6.5,27.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         24566:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 26018
     components:
     - type: Transform
       parent: 15
       rot: -1.5707963267948966 rad
       pos: -52.5,-77.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         10596:
@@ -5961,6 +5959,8 @@ entities:
         8169:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
 - proto: AirlockExternalGlassLocked
   entities:
   - uid: 21
@@ -5969,34 +5969,32 @@ entities:
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -73.5,-46.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         22:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 22
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -75.5,-46.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         21:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 890
     components:
     - type: Transform
       parent: 15
       rot: 3.141592653589793 rad
       pos: -6.5,-19.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         873:
@@ -6005,13 +6003,13 @@ entities:
         2425:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 2526
     components:
     - type: Transform
       parent: 15
       pos: 46.5,-25.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         1030:
@@ -6020,13 +6018,13 @@ entities:
         963:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 2606
     components:
     - type: Transform
       parent: 15
       pos: 46.5,-19.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         1010:
@@ -6035,13 +6033,13 @@ entities:
         986:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 3174
     components:
     - type: Transform
       parent: 15
       pos: -31.5,-19.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         1868:
@@ -6050,13 +6048,13 @@ entities:
         1826:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 3881
     components:
     - type: Transform
       parent: 15
       pos: -31.5,-25.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         1869:
@@ -6065,14 +6063,14 @@ entities:
         1827:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 4007
     components:
     - type: Transform
       parent: 15
       rot: 3.141592653589793 rad
       pos: -6.5,-25.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         879:
@@ -6084,14 +6082,14 @@ entities:
         1227:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 4690
     components:
     - type: Transform
       parent: 15
       rot: 3.141592653589793 rad
       pos: 21.5,-25.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         927:
@@ -6100,14 +6098,14 @@ entities:
         926:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 8514
     components:
     - type: Transform
       parent: 15
       rot: 3.141592653589793 rad
       pos: 21.5,-19.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         924:
@@ -6116,96 +6114,98 @@ entities:
         925:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 11675
     components:
     - type: Transform
       parent: 15
       rot: 3.141592653589793 rad
       pos: 33.5,-4.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         11676:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 11676
     components:
     - type: Transform
       parent: 15
       rot: 3.141592653589793 rad
       pos: 33.5,-2.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         11675:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 11695
     components:
     - type: Transform
       parent: 15
       rot: 3.141592653589793 rad
       pos: 33.5,16.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         669:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 15637
     components:
     - type: Transform
       parent: 15
       rot: 4.71238898038469 rad
       pos: -90.5,-8.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         15639:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 15639
     components:
     - type: Transform
       parent: 15
       rot: 4.71238898038469 rad
       pos: -92.5,-8.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         15637:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 21221
     components:
     - type: Transform
       parent: 15
       pos: 53.5,7.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         22248:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 22248
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 52.5,4.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         21221:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
 - proto: AirlockExternalGlassShuttleArrivals
   entities:
   - uid: 2931
@@ -6238,26 +6238,26 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: 59.5,9.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         1259:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 2964
     components:
     - type: Transform
       parent: 15
       rot: 3.141592653589793 rad
       pos: 61.5,9.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         1262:
         - source: DoorStatus
           sink: Close
+    - type: DeviceLinkSink
+      invokeCounter: 1
 - proto: AirlockExternalGlassShuttleEmergencyLocked
   entities:
   - uid: 1182
@@ -6297,8 +6297,6 @@ entities:
     - type: Transform
       parent: 15
       pos: -81.5,-30.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         21613:
@@ -6306,6 +6304,8 @@ entities:
           sink: InputA
         - source: DockStatus
           sink: InputB
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 11299
     components:
     - type: Transform
@@ -6317,8 +6317,6 @@ entities:
     - type: Transform
       parent: 15
       pos: -88.5,-30.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         26285:
@@ -6326,6 +6324,8 @@ entities:
           sink: InputA
         - source: DockStatus
           sink: InputB
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 18693
     components:
     - type: Transform
@@ -6784,8 +6784,6 @@ entities:
     - type: Transform
       parent: 15
       pos: -86.5,-42.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         26286:
@@ -6793,6 +6791,8 @@ entities:
           sink: InputA
         - source: DockStatus
           sink: InputB
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 11206
     components:
     - type: Transform
@@ -6805,8 +6805,6 @@ entities:
       parent: 15
       rot: -1.5707963267948966 rad
       pos: -91.5,-38.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         26288:
@@ -6814,6 +6812,8 @@ entities:
           sink: InputA
         - source: DockStatus
           sink: InputB
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 22918
     components:
     - type: Transform
@@ -7117,13 +7117,13 @@ entities:
     - type: Transform
       parent: 15
       pos: -6.5,-28.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         4007:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 1229
     components:
     - type: Transform
@@ -7146,13 +7146,13 @@ entities:
     - type: Transform
       parent: 15
       pos: -6.5,-16.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         890:
         - source: DoorStatus
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 2432
     components:
     - type: Transform
@@ -60019,6 +60019,11 @@ entities:
     - type: Transform
       parent: 15
       pos: 28.5,-42.5
+    - type: PlaceableSurface
+      isPlaceable: True
+    - type: EntityStorage
+      removedMasks: 20
+      open: True
     - type: Fixtures
       fixtures:
         fix1:
@@ -60040,11 +60045,6 @@ entities:
           layer:
           - BulletImpassable
           - Opaque
-    - type: PlaceableSurface
-      isPlaceable: True
-    - type: EntityStorage
-      removedMasks: 20
-      open: True
   - uid: 15951
     components:
     - type: Transform
@@ -62750,7 +62750,7 @@ entities:
       pos: -78.5,-6.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -535148.3
+      secondsUntilStateChange: -535209.94
 - proto: CurtainsPurpleOpen
   entities:
   - uid: 2426
@@ -103829,22 +103829,22 @@ entities:
       parent: 15
       rot: -1.5707963267948966 rad
       pos: -25.5,-64.5
+    - type: AtmosPipeColor
+      color: '#2887E8FF'
     - type: GasPressurePump
       targetPressure: 4500
       enabled: True
-    - type: AtmosPipeColor
-      color: '#2887E8FF'
   - uid: 10800
     components:
     - type: Transform
       parent: 15
       rot: 3.141592653589793 rad
       pos: -27.5,-67.5
+    - type: AtmosPipeColor
+      color: '#CC3333FF'
     - type: GasPressurePump
       targetPressure: 4500
       enabled: True
-    - type: AtmosPipeColor
-      color: '#CC3333FF'
   - uid: 10803
     components:
     - type: Transform
@@ -115687,13 +115687,13 @@ entities:
     - type: Physics
       canCollide: False
       bodyType: Static
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         9361:
         - source: Output
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 26285
     components:
     - type: Transform
@@ -115704,13 +115704,13 @@ entities:
     - type: Physics
       canCollide: False
       bodyType: Static
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         3127:
         - source: Output
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 26286
     components:
     - type: Transform
@@ -115721,13 +115721,13 @@ entities:
     - type: Physics
       canCollide: False
       bodyType: Static
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         11418:
         - source: Output
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 26288
     components:
     - type: Transform
@@ -115737,13 +115737,13 @@ entities:
     - type: Physics
       canCollide: False
       bodyType: Static
-    - type: DeviceLinkSink
-      invokeCounter: 1
     - type: DeviceLinkSource
       linkedPorts:
         12991:
         - source: Output
           sink: DoorBolt
+    - type: DeviceLinkSink
+      invokeCounter: 1
 - proto: LootSpawnerIndustrial
   entities:
   - uid: 3959
@@ -115851,6 +115851,11 @@ entities:
       pos: 48.5,-57.5
 - proto: LuxuryPen
   entities:
+  - uid: 1100
+    components:
+    - type: Transform
+      parent: 15
+      pos: -55.68573,-16.899055
   - uid: 21752
     components:
     - type: Transform
@@ -117217,6 +117222,18 @@ entities:
     - type: Transform
       parent: 15
       pos: 23.5,-47.5
+- proto: OreBox
+  entities:
+  - uid: 1109
+    components:
+    - type: Transform
+      parent: 15
+      pos: 73.5,-5.5
+  - uid: 10015
+    components:
+    - type: Transform
+      parent: 15
+      pos: 73.5,-6.5
 - proto: OreProcessor
   entities:
   - uid: 6424
@@ -118180,10 +118197,10 @@ entities:
     - type: Transform
       parent: 17588
       pos: -38.5,-21.5
+    - type: InsertingMaterialStorage
     - type: MaterialStorage
       storage:
         Plasma: 3000
-    - type: InsertingMaterialStorage
 - proto: PortableGeneratorSuperPacman
   entities:
   - uid: 7272
@@ -129050,11 +129067,6 @@ entities:
       pos: 85.469864,-42.433956
 - proto: RubberStampApproved
   entities:
-  - uid: 1109
-    components:
-    - type: Transform
-      parent: 15
-      pos: -55.744434,-16.932444
   - uid: 8782
     components:
     - type: Transform
@@ -129067,11 +129079,6 @@ entities:
       pos: -31.359177,-7.2846274
 - proto: RubberStampDenied
   entities:
-  - uid: 1100
-    components:
-    - type: Transform
-      parent: 15
-      pos: -55.275684,-16.942867
   - uid: 5512
     components:
     - type: Transform
@@ -139284,6 +139291,31 @@ entities:
       parent: 15
       rot: -1.5707963267948966 rad
       pos: -51.5,-67.5
+    - type: ApcPowerReceiver
+      powerDisabled: False
+    - type: MultipartMachine
+      parts:
+        enum.TegParts.CirculatorA:
+          rotation: 1.5707963267948966 rad
+          optional: False
+          offset: 0,1
+          graph: null
+          ghostTransparency: 0.6
+          ghostProto: TegCirculator
+          expectedNode: null
+          entity: 10766
+          component: TegCirculator
+        enum.TegParts.CirculatorB:
+          rotation: -1.5707963267948966 rad
+          optional: False
+          offset: 0,-1
+          graph: null
+          ghostTransparency: 0.6
+          ghostProto: TegCirculator
+          expectedNode: null
+          entity: 10767
+          component: TegCirculator
+      isAssembled: True
 - proto: TegCirculator
   entities:
   - uid: 10766
@@ -139291,7 +139323,10 @@ entities:
     - type: Transform
       parent: 15
       pos: -50.5,-67.5
+    - type: MultipartMachinePart
+      master: 10663
     - type: PointLight
+      enabled: True
       color: '#FF3300FF'
   - uid: 10767
     components:
@@ -139299,7 +139334,10 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: -52.5,-67.5
+    - type: MultipartMachinePart
+      master: 10663
     - type: PointLight
+      enabled: True
       color: '#FF3300FF'
 - proto: TelecomServerFilledCargo
   entities:
@@ -140515,11 +140553,6 @@ entities:
     - type: Transform
       parent: 15
       pos: -4.5,-2.5
-  - uid: 10015
-    components:
-    - type: Transform
-      parent: 15
-      pos: -50.5,19.5
 - proto: VendingMachineSnack
   entities:
   - uid: 3170
